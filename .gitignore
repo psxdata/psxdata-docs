@@ -1,2 +1,12 @@
 node_modules/
 .mintlify/
+
+# Secrets and key material
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
