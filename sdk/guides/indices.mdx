@@ -7,6 +7,10 @@ description: Download KSE-100, KSE-30, and all PSX index data programmatically u
 
 `psxdata.indices()` returns constituent data for any of the 18 PSX indices, including index weights and market cap.
 
+<Note>
+  `indices()` returns a current snapshot of an index's constituents. It does not return historical index values over a date range. psxdata does not currently provide index-level OHLCV history. To analyze past performance, fetch history for each constituent with [`stocks()`](/sdk/guides/historical-data), as shown in [Download history for index constituents](#download-history-for-index-constituents).
+</Note>
+
 ## Fetch KSE-100 constituents
 
 ```python
@@ -58,6 +62,20 @@ print(f"{len(tickers)} stocks in KSE-100")
   `tickers(index="KSE100")` and `indices("KSE100")` share the same cache key.
   Calling both in the same session makes only one network request.
 </Note>
+
+## Download history for index constituents
+
+`stocks()` accepts one symbol per call. Loop over the index tickers to build a date-range dataset:
+
+```python
+import psxdata
+
+tickers = psxdata.tickers(index="KSE100")
+history = {
+    symbol: psxdata.stocks(symbol, start="2025-01-01", end="2025-12-31")
+    for symbol in tickers
+}
+```
 
 ## See also
 
